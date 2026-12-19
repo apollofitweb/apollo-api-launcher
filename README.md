@@ -1,5 +1,7 @@
 # apollo-api-launcher
 
+O build clona sempre a HEAD de develop; publicar neste repositório dispara um novo build no Render para o serviço da Academia da Mulher.
+
 Repositório **público de build** para a API privada `apollofitweb/apollo-web`.
 
 Não contém código-fonte. O `Dockerfile` clona o repositório privado durante o
