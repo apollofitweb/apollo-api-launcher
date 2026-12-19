@@ -13,8 +13,12 @@ RUN corepack enable && corepack prepare pnpm@9 --activate \
     && rm -rf /var/lib/apt/lists/*
 WORKDIR /app
 COPY github_token.txt /tmp/github_token.txt
+# O branch é um ARG para que a instrução mude quando o clone precisar ser
+# refeito: sem isso o Render reaproveita a camada cacheada e publica o develop
+# antigo mesmo depois de um deploy marcado como concluído.
+ARG SOURCE_BRANCH=develop
 RUN TOKEN="$(cat /tmp/github_token.txt)" \
-    && git clone --depth 1 --branch develop "https://x-access-token:${TOKEN}@github.com/apollofitweb/apollo-web.git" /app \
+    && git clone --depth 1 --branch "$SOURCE_BRANCH" "https://x-access-token:${TOKEN}@github.com/apollofitweb/apollo-web.git" /app \
     && rm -f /tmp/github_token.txt
 RUN pnpm install --frozen-lockfile
 RUN pnpm --filter api exec prisma generate
